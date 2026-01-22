@@ -1,0 +1,66 @@
+[
+  {
+    "id": "cat_1",
+    "name": "Web Development",
+    "slug": "web-development",
+    "icon": "Code",
+    "coursesCount": 45,
+    "description": "Learn modern web development with HTML, CSS, JavaScript, React, Angular, Vue.js and backend technologies"
+  },
+  {
+    "id": "cat_2",
+    "name": "Data Science",
+    "slug": "data-science",
+    "icon": "BarChart3",
+    "coursesCount": 32,
+    "description": "Master data analysis, machine learning, AI, and statistical modeling with Python and R"
+  },
+  {
+    "id": "cat_3",
+    "name": "Mobile Development",
+    "slug": "mobile-development",
+    "icon": "Smartphone",
+    "coursesCount": 28,
+    "description": "Build native and cross-platform mobile apps with React Native, Flutter, Swift, and Kotlin"
+  },
+  {
+    "id": "cat_4",
+    "name": "Digital Marketing",
+    "slug": "digital-marketing",
+    "icon": "TrendingUp",
+    "coursesCount": 24,
+    "description": "Learn SEO, social media marketing, content marketing, paid advertising, and growth strategies"
+  },
+  {
+    "id": "cat_5",
+    "name": "Design",
+    "slug": "design",
+    "icon": "Palette",
+    "coursesCount": 19,
+    "description": "Master UI/UX design, graphic design, product design with Figma, Adobe Creative Suite"
+  },
+  {
+    "id": "cat_6",
+    "name": "Business",
+    "slug": "business",
+    "icon": "Briefcase",
+    "coursesCount": 21,
+    "description": "Develop business skills including entrepreneurship, management, finance, and strategy"
+  },
+  {
+    "id": "cat_7",
+    "name": "DevOps & Cloud",
+    "slug": "devops-cloud",
+    "icon": "Cloud",
+    "coursesCount": 16,
+    "description": "Learn cloud computing, containerization, CI/CD, AWS, Azure, Docker, and Kubernetes"
+  },
+  {
+    "id": "cat_8",
+    "name": "Cybersecurity",
+    "slug": "cybersecurity",
+    "icon": "Shield",
+    "coursesCount": 14,
+    "description": "Master cybersecurity fundamentals, ethical hacking, penetration testing, and security management"
+  }
+]

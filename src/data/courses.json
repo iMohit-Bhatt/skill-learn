@@ -1,0 +1,235 @@
+[
+  {
+    "id": "course_1",
+    "title": "Full Stack Web Development with React & Node.js",
+    "slug": "full-stack-web-development-react-nodejs",
+    "category": "Web Development",
+    "level": "Beginner",
+    "rating": 4.8,
+    "price": 4999,
+    "originalPrice": 7999,
+    "duration": "12 weeks",
+    "instructorId": "inst_1",
+    "thumbnail": "/images/courses/image.png",
+    "description": "Learn modern web development with React, Node.js, Express, and MongoDB. Build real-world projects and deploy them to the cloud.",
+    "whatYouLearn": [
+      "React fundamentals and advanced concepts",
+      "Node.js and Express.js backend development",
+      "MongoDB database integration",
+      "RESTful API design and implementation",
+      "Authentication and authorization",
+      "Deployment strategies and DevOps basics"
+    ],
+    "curriculum": [
+      {
+        "id": "module_1",
+        "title": "Frontend Fundamentals",
+        "duration": "3 weeks",
+        "lessons": [
+          {
+            "id": "lesson_1_1",
+            "title": "HTML5 & CSS3 Basics",
+            "duration": "45 min",
+            "type": "video"
+          },
+          {
+            "id": "lesson_1_2",
+            "title": "JavaScript ES6+ Features",
+            "duration": "60 min",
+            "type": "video"
+          },
+          {
+            "id": "lesson_1_3",
+            "title": "Responsive Design with CSS Grid",
+            "duration": "40 min",
+            "type": "video"
+          }
+        ]
+      },
+      {
+        "id": "module_2",
+        "title": "React Development",
+        "duration": "4 weeks",
+        "lessons": [
+          {
+            "id": "lesson_2_1",
+            "title": "React Components and JSX",
+            "duration": "50 min",
+            "type": "video"
+          },
+          {
+            "id": "lesson_2_2",
+            "title": "State Management with Hooks",
+            "duration": "65 min",
+            "type": "video"
+          },
+          {
+            "id": "lesson_2_3",
+            "title": "Building a React Project",
+            "duration": "90 min",
+            "type": "assignment"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review_1",
+        "userId": "user_1",
+        "userName": "Priya Sharma",
+        "userAvatar": "/images/avatars/user1.jpg",
+        "rating": 5,
+        "comment": "Excellent course! The instructor explains complex concepts in a very simple way.",
+        "date": "2024-01-15",
+        "helpful": 23
+      }
+    ],
+    "enrolled": 1247,
+    "language": "English",
+    "certificate": true,
+    "featured": true
+  },
+  {
+    "id": "course_2",
+    "title": "Python for Data Science & Machine Learning",
+    "slug": "python-data-science-machine-learning",
+    "category": "Data Science",
+    "level": "Intermediate",
+    "rating": 4.6,
+    "price": 5999,
+    "originalPrice": 8999,
+    "duration": "16 weeks",
+    "instructorId": "inst_2",
+    "thumbnail": "/images/courses/image.png",
+    "description": "Master Python programming for data analysis, visualization, and machine learning with hands-on projects.",
+    "whatYouLearn": [
+      "Python programming fundamentals",
+      "Data manipulation with Pandas",
+      "Data visualization with Matplotlib and Seaborn",
+      "Machine learning algorithms",
+      "Deep learning with TensorFlow",
+      "Real-world data science projects"
+    ],
+    "curriculum": [
+      {
+        "id": "module_3",
+        "title": "Python Fundamentals",
+        "duration": "4 weeks",
+        "lessons": [
+          {
+            "id": "lesson_3_1",
+            "title": "Python Syntax and Variables",
+            "duration": "40 min",
+            "type": "video"
+          },
+          {
+            "id": "lesson_3_2",
+            "title": "Data Structures in Python",
+            "duration": "55 min",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review_2",
+        "userId": "user_2",
+        "userName": "Amit Kumar",
+        "userAvatar": "/images/avatars/user2.jpg",
+        "rating": 5,
+        "comment": "Great course for beginners in data science. Very comprehensive content.",
+        "date": "2024-01-10",
+        "helpful": 18
+      }
+    ],
+    "enrolled": 856,
+    "language": "English",
+    "certificate": true,
+    "featured": false
+  },
+  {
+    "id": "course_3",
+    "title": "Digital Marketing Masterclass",
+    "slug": "digital-marketing-masterclass",
+    "category": "Marketing",
+    "level": "Beginner",
+    "rating": 4.5,
+    "price": 3999,
+    "originalPrice": 5999,
+    "duration": "8 weeks",
+    "instructorId": "inst_3",
+    "thumbnail": "/images/courses/image.png",
+    "description": "Learn comprehensive digital marketing strategies including SEO, social media marketing, content marketing, and paid advertising.",
+    "whatYouLearn": [
+      "Search Engine Optimization (SEO)",
+      "Social Media Marketing",
+      "Content Marketing Strategies",
+      "Google Ads and Facebook Ads",
+      "Email Marketing",
+      "Analytics and Performance Tracking"
+    ],
+    "curriculum": [
+      {
+        "id": "module_4",
+        "title": "Marketing Fundamentals",
+        "duration": "2 weeks",
+        "lessons": [
+          {
+            "id": "lesson_4_1",
+            "title": "Introduction to Digital Marketing",
+            "duration": "35 min",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "reviews": [],
+    "enrolled": 624,
+    "language": "English",
+    "certificate": true,
+    "featured": true
+  },
+  {
+    "id": "course_4",
+    "title": "Mobile App Development with Flutter",
+    "slug": "mobile-app-development-flutter",
+    "category": "Mobile Development",
+    "level": "Intermediate",
+    "rating": 4.7,
+    "price": 6999,
+    "originalPrice": 9999,
+    "duration": "14 weeks",
+    "instructorId": "inst_4",
+    "thumbnail": "/images/courses/image.png",
+    "description": "Build beautiful, natively compiled applications for mobile from a single codebase using Flutter and Dart.",
+    "whatYouLearn": [
+      "Dart programming language",
+      "Flutter framework fundamentals",
+      "UI/UX design principles",
+      "State management solutions",
+      "API integration",
+      "Publishing apps to stores"
+    ],
+    "curriculum": [
+      {
+        "id": "module_5",
+        "title": "Flutter Basics",
+        "duration": "3 weeks",
+        "lessons": [
+          {
+            "id": "lesson_5_1",
+            "title": "Setting up Flutter Environment",
+            "duration": "30 min",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "reviews": [],
+    "enrolled": 432,
+    "language": "English",
+    "certificate": true,
+    "featured": false
+  }
+]

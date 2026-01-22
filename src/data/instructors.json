@@ -1,0 +1,83 @@
+[
+  {
+    "id": "inst_1",
+    "name": "Rahul Sharma",
+    "slug": "rahul-sharma",
+    "bio": "Senior Software Engineer at Google with 8+ years of experience in full-stack development. Passionate about teaching and helping students build their careers in tech.",
+    "expertise": ["React", "Node.js", "JavaScript", "MongoDB", "AWS"],
+    "avatar": "/images/instructors/download.jpeg",
+    "rating": 4.9,
+    "studentsCount": 15420,
+    "coursesCount": 8,
+    "experience": "8+ years",
+    "social": {
+      "linkedin": "https://linkedin.com/in/rahul-sharma-dev",
+      "twitter": "https://twitter.com/rahuldev",
+      "github": "https://github.com/rahulsharma"
+    }
+  },
+  {
+    "id": "inst_2",
+    "name": "Dr. Sneha Patel",
+    "slug": "sneha-patel",
+    "bio": "Data Scientist and AI Research Lead with PhD in Computer Science. Expert in machine learning, deep learning, and statistical analysis with 10+ years of industry experience.",
+    "expertise": ["Python", "Machine Learning", "Deep Learning", "TensorFlow", "Statistics"],
+    "avatar": "/images/instructors/download.jpeg",
+    "rating": 4.8,
+    "studentsCount": 12650,
+    "coursesCount": 6,
+    "experience": "10+ years",
+    "social": {
+      "linkedin": "https://linkedin.com/in/dr-sneha-patel",
+      "twitter": "https://twitter.com/snehapatel_ai"
+    }
+  },
+  {
+    "id": "inst_3",
+    "name": "Vikash Gupta",
+    "slug": "vikash-gupta",
+    "bio": "Digital Marketing Expert and Entrepreneur. Founded multiple successful online businesses and helped 100+ companies grow their online presence.",
+    "expertise": ["SEO", "Social Media Marketing", "Content Marketing", "Google Ads", "Analytics"],
+    "avatar": "/images/instructors/download.jpeg",
+    "rating": 4.6,
+    "studentsCount": 8930,
+    "coursesCount": 5,
+    "experience": "6+ years",
+    "social": {
+      "linkedin": "https://linkedin.com/in/vikash-gupta-marketing",
+      "twitter": "https://twitter.com/vikashmarketing"
+    }
+  },
+  {
+    "id": "inst_4",
+    "name": "Arjun Mehta",
+    "slug": "arjun-mehta",
+    "bio": "Mobile App Developer and Flutter Expert. Published 20+ apps on Google Play and App Store. Currently working as Lead Mobile Developer at a unicorn startup.",
+    "expertise": ["Flutter", "Dart", "iOS Development", "Android Development", "Firebase"],
+    "avatar": "/images/instructors/download.jpeg",
+    "rating": 4.7,
+    "studentsCount": 6840,
+    "coursesCount": 4,
+    "experience": "5+ years",
+    "social": {
+      "linkedin": "https://linkedin.com/in/arjun-mehta-flutter",
+      "github": "https://github.com/arjunmehta"
+    }
+  },
+  {
+    "id": "inst_5",
+    "name": "Kavitha Nair",
+    "slug": "kavitha-nair",
+    "bio": "UX/UI Designer with expertise in user-centered design. Worked with top tech companies to create intuitive and beautiful digital experiences.",
+    "expertise": ["UI/UX Design", "Figma", "Adobe Creative Suite", "User Research", "Prototyping"],
+    "avatar": "/images/instructors/download.jpeg",
+    "rating": 4.8,
+    "studentsCount": 4520,
+    "coursesCount": 3,
+    "experience": "7+ years",
+    "social": {
+      "linkedin": "https://linkedin.com/in/kavitha-nair-design",
+      "twitter": "https://twitter.com/kavithadesign"
+    }
+  }
+]
