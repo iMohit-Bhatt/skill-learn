@@ -111,6 +111,15 @@ export interface CourseProgress {
   timeSpent: number
 }
 
+export interface Testimonial {
+  id: number
+  name: string
+  role: string
+  company: string
+  comment: string
+  rating: number
+}
+
 export interface Category {
   id: string
   name: string

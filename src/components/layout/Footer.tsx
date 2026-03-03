@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { BookOpen, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube } from 'lucide-react'
+import NewsletterForm from '@/components/NewsletterForm'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -7,31 +8,17 @@ export default function Footer() {
   const footerLinks = {
     company: [
       { name: 'About Us', href: '/about' },
-      { name: 'Our Story', href: '/about/story' },
-      { name: 'Careers', href: '/careers' },
-      { name: 'Press', href: '/press' },
-      { name: 'Blog', href: '/blog' },
+      { name: 'Support', href: '/support' },
     ],
-    resources: [
-      { name: 'Help Center', href: '/help' },
-      { name: 'Student Support', href: '/support' },
-      { name: 'Instructor Guide', href: '/instructor-guide' },
-      { name: 'System Requirements', href: '/system-requirements' },
-      { name: 'Accessibility', href: '/accessibility' },
-    ],
-    courses: [
-      { name: 'Web Development', href: '/courses?category=web-development' },
-      { name: 'Data Science', href: '/courses?category=data-science' },
-      { name: 'Mobile Development', href: '/courses?category=mobile-development' },
-      { name: 'Digital Marketing', href: '/courses?category=digital-marketing' },
-      { name: 'Design', href: '/courses?category=design' },
+    quickLinks: [
+      { name: 'Courses', href: '/courses' },
+      { name: 'Instructors', href: '/instructors' },
+      { name: 'Live Classes', href: '/live-classes' },
     ],
     legal: [
       { name: 'Privacy Policy', href: '/privacy' },
       { name: 'Terms of Service', href: '/terms' },
-      { name: 'Cookie Policy', href: '/cookies' },
       { name: 'Refund Policy', href: '/refund' },
-      { name: 'Academic Integrity', href: '/academic-integrity' },
     ],
   }
 
@@ -94,11 +81,11 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Resources Links */}
+            {/* Quick Links */}
             <div>
-              <h3 className="font-semibold text-foreground mb-4">Resources</h3>
+              <h3 className="font-semibold text-foreground mb-4">Quick Links</h3>
               <ul className="space-y-2">
-                {footerLinks.resources.map((link) => (
+                {footerLinks.quickLinks.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
@@ -111,11 +98,11 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Courses Links */}
+            {/* Legal Links */}
             <div>
-              <h3 className="font-semibold text-foreground mb-4">Popular Categories</h3>
+              <h3 className="font-semibold text-foreground mb-4">Legal</h3>
               <ul className="space-y-2">
-                {footerLinks.courses.map((link) => (
+                {footerLinks.legal.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
@@ -139,16 +126,7 @@ export default function Footer() {
                 Get the latest courses, updates, and learning resources delivered to your inbox.
               </p>
             </div>
-            <div className="flex w-full md:w-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 md:w-64 px-4 py-2 border border-border rounded-l-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-              />
-              <button className="px-6 py-2 bg-primary text-white rounded-r-md hover:bg-primary-dark transition-colors">
-                Subscribe
-              </button>
-            </div>
+            <NewsletterForm />
           </div>
         </div>
 
@@ -156,7 +134,7 @@ export default function Footer() {
         <div className="border-t border-border py-6">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <div className="text-sm text-muted-foreground mb-4 md:mb-0">
-              © {currentYear} SkillLearn. All rights reserved.
+              &copy; {currentYear} SkillLearn. All rights reserved.
             </div>
 
             {/* Social Links */}

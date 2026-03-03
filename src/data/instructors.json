@@ -10,6 +10,8 @@
     "studentsCount": 15420,
     "coursesCount": 8,
     "experience": "8+ years",
+    "teachingPhilosophy": "I believe in learning by doing. My courses focus on building real-world projects from scratch, giving students the confidence to tackle complex problems. Every concept is explained with practical examples drawn from my experience at Google.",
+    "background": "Rahul started his career as a junior developer at a Bangalore startup before joining Google as a Senior Software Engineer. He holds a B.Tech from IIT Delhi and has contributed to open-source projects used by millions. His passion for teaching began when he mentored interns and saw the impact of structured guidance.",
     "social": {
       "linkedin": "https://linkedin.com/in/rahul-sharma-dev",
       "twitter": "https://twitter.com/rahuldev",
@@ -27,6 +29,8 @@
     "studentsCount": 12650,
     "coursesCount": 6,
     "experience": "10+ years",
+    "teachingPhilosophy": "Data science should be accessible to everyone, not just those with advanced math degrees. I break down complex algorithms into intuitive visual explanations and guide students through hands-on projects with real datasets to build practical skills.",
+    "background": "Dr. Sneha holds a PhD in Computer Science from IISc Bangalore, specializing in natural language processing. She spent 5 years at Microsoft Research before leading the AI team at a health-tech startup. Her research papers have been cited over 500 times in academic publications.",
     "social": {
       "linkedin": "https://linkedin.com/in/dr-sneha-patel",
       "twitter": "https://twitter.com/snehapatel_ai"
@@ -43,6 +47,8 @@
     "studentsCount": 8930,
     "coursesCount": 5,
     "experience": "6+ years",
+    "teachingPhilosophy": "Marketing is not about theory; it's about results. My courses are packed with case studies from real campaigns I've managed, giving students strategies they can implement immediately. I update my curriculum quarterly to reflect the latest platform changes.",
+    "background": "Vikash bootstrapped his first e-commerce store while in college and grew it to 7 figures in revenue. He then founded a digital marketing agency serving clients across India and Southeast Asia. He's a Google Certified Partner and has spoken at marketing conferences in Mumbai and Singapore.",
     "social": {
       "linkedin": "https://linkedin.com/in/vikash-gupta-marketing",
       "twitter": "https://twitter.com/vikashmarketing"
@@ -59,6 +65,8 @@
     "studentsCount": 6840,
     "coursesCount": 4,
     "experience": "5+ years",
+    "teachingPhilosophy": "Mobile development is best learned by shipping apps. Each of my courses ends with students having a complete, polished app they can add to their portfolio. I focus on production-quality code, not just getting things to work.",
+    "background": "Arjun discovered his love for mobile development during a hackathon where his team won first place. He went on to publish over 20 apps, including a fitness tracker with 500K+ downloads. He's currently Lead Mobile Developer at a Series C fintech startup in Pune.",
     "social": {
       "linkedin": "https://linkedin.com/in/arjun-mehta-flutter",
       "github": "https://github.com/arjunmehta"
@@ -75,6 +83,8 @@
     "studentsCount": 4520,
     "coursesCount": 3,
     "experience": "7+ years",
+    "teachingPhilosophy": "Great design starts with empathy. I teach my students to deeply understand user needs before touching any design tool. My courses combine design theory with extensive Figma workshops where students redesign real products and build portfolio-worthy case studies.",
+    "background": "Kavitha began her career in graphic design before transitioning to UX/UI. She has led design teams at Flipkart and Swiggy, creating experiences used by millions daily. She holds a Master's in Interaction Design from NID Ahmedabad and regularly mentors aspiring designers.",
     "social": {
       "linkedin": "https://linkedin.com/in/kavitha-nair-design",
       "twitter": "https://twitter.com/kavithadesign"

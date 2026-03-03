@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { Search, Users, Star, BookOpen, Award, Filter } from 'lucide-react'
+import Link from 'next/link'
+import { Search, Users, BookOpen, Award, Filter } from 'lucide-react'
 import InstructorCard from '@/components/InstructorCard'
 import Button from '@/components/ui/Button'
 import { Card, CardContent } from '@/components/ui/Card'
@@ -14,7 +15,7 @@ export default function InstructorsPage() {
   const [isFiltersOpen, setIsFiltersOpen] = useState(false)
 
   const filteredAndSortedInstructors = useMemo(() => {
-    let filtered = instructorsData.filter(instructor => {
+    const filtered = instructorsData.filter(instructor => {
       // Search query filter
       if (searchQuery) {
         const query = searchQuery.toLowerCase()
@@ -127,106 +128,118 @@ export default function InstructorsPage() {
       {/* Filters & Content */}
       <section className="py-12">
         <div className="container mx-auto px-4">
-          {/* Mobile Filter Toggle */}
-          <div className="md:hidden mb-6">
-            <Button
-              variant="outline"
-              onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-              className="w-full flex items-center justify-center gap-2"
-            >
-              <Filter className="w-4 h-4" />
-              Filters & Sort
-              {hasActiveFilters && (
-                <span className="bg-primary text-white text-xs px-2 py-1 rounded-full">
-                  Active
-                </span>
-              )}
-            </Button>
-          </div>
-
-          {/* Filters */}
-          <div className={`mb-8 ${isFiltersOpen ? 'block' : 'hidden md:block'}`}>
-            <Card>
-              <CardContent className="p-6">
-                <div className="grid md:grid-cols-4 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Expertise</label>
-                    <select
-                      value={selectedExpertise}
-                      onChange={(e) => setSelectedExpertise(e.target.value)}
-                      className="w-full p-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                    >
-                      <option value="">All Skills</option>
-                      {uniqueExpertise.map((skill) => (
-                        <option key={skill} value={skill}>
-                          {skill}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Sort By</label>
-                    <select
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value as 'rating' | 'students' | 'courses')}
-                      className="w-full p-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                    >
-                      <option value="rating">Highest Rated</option>
-                      <option value="students">Most Students</option>
-                      <option value="courses">Most Courses</option>
-                    </select>
-                  </div>
-
-                  <div className="md:col-span-2 flex items-end">
-                    {hasActiveFilters && (
-                      <Button variant="outline" onClick={clearFilters} className="w-full md:w-auto">
-                        Clear Filters
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Results Summary */}
+          {/* Toolbar: Title + Filters */}
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-foreground mb-2">
-              {searchQuery ? `Search Results for "${searchQuery}"` : 'All Instructors'}
-            </h2>
-            <p className="text-muted-foreground">
-              Showing {filteredAndSortedInstructors.length} of {instructorsData.length} instructors
-            </p>
-          </div>
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+              <div>
+                <h2 className="text-2xl font-bold text-foreground">
+                  {searchQuery ? `Results for \u201c${searchQuery}\u201d` : 'All Instructors'}
+                </h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {filteredAndSortedInstructors.length} of {instructorsData.length} instructors
+                </p>
+              </div>
 
-          {/* Active Filters Display */}
-          {hasActiveFilters && (
-            <div className="flex flex-wrap gap-2 mb-6">
-              {searchQuery && (
-                <div className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm flex items-center gap-2">
-                  Search: "{searchQuery}"
+              {/* Desktop Filters */}
+              <div className="hidden md:flex items-center gap-2">
+                <select
+                  value={selectedExpertise}
+                  onChange={(e) => setSelectedExpertise(e.target.value)}
+                  className="h-9 px-3 text-sm border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="">All Skills</option>
+                  {uniqueExpertise.map((skill) => (
+                    <option key={skill} value={skill}>{skill}</option>
+                  ))}
+                </select>
+
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as 'rating' | 'students' | 'courses')}
+                  className="h-9 px-3 text-sm border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="rating">Highest Rated</option>
+                  <option value="students">Most Students</option>
+                  <option value="courses">Most Courses</option>
+                </select>
+
+                {hasActiveFilters && (
                   <button
-                    onClick={() => setSearchQuery('')}
-                    className="hover:bg-primary/20 rounded-full p-1"
+                    onClick={clearFilters}
+                    className="h-9 px-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    ×
+                    Clear
                   </button>
-                </div>
-              )}
-              {selectedExpertise && (
-                <div className="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm flex items-center gap-2">
-                  Skill: {selectedExpertise}
-                  <button
-                    onClick={() => setSelectedExpertise('')}
-                    className="hover:bg-secondary/20 rounded-full p-1"
-                  >
-                    ×
-                  </button>
-                </div>
-              )}
+                )}
+              </div>
+
+              {/* Mobile Filter Toggle */}
+              <div className="md:hidden">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsFiltersOpen(!isFiltersOpen)}
+                  className="flex items-center gap-2"
+                >
+                  <Filter className="w-4 h-4" />
+                  Filters
+                  {hasActiveFilters && (
+                    <span className="w-2 h-2 rounded-full bg-primary" />
+                  )}
+                </Button>
+              </div>
             </div>
-          )}
+
+            {/* Mobile Filters Dropdown */}
+            {isFiltersOpen && (
+              <div className="md:hidden flex flex-col gap-3 p-4 border border-border rounded-lg bg-muted/50 mb-4">
+                <select
+                  value={selectedExpertise}
+                  onChange={(e) => setSelectedExpertise(e.target.value)}
+                  className="h-10 px-3 text-sm border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="">All Skills</option>
+                  {uniqueExpertise.map((skill) => (
+                    <option key={skill} value={skill}>{skill}</option>
+                  ))}
+                </select>
+
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as 'rating' | 'students' | 'courses')}
+                  className="h-10 px-3 text-sm border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="rating">Highest Rated</option>
+                  <option value="students">Most Students</option>
+                  <option value="courses">Most Courses</option>
+                </select>
+
+                {hasActiveFilters && (
+                  <Button variant="outline" size="sm" onClick={clearFilters}>
+                    Clear Filters
+                  </Button>
+                )}
+              </div>
+            )}
+
+            {/* Active Filter Pills */}
+            {hasActiveFilters && (
+              <div className="flex flex-wrap gap-2">
+                {searchQuery && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                    &ldquo;{searchQuery}&rdquo;
+                    <button onClick={() => setSearchQuery('')} className="hover:text-primary/70">&times;</button>
+                  </span>
+                )}
+                {selectedExpertise && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-secondary/10 text-secondary">
+                    {selectedExpertise}
+                    <button onClick={() => setSelectedExpertise('')} className="hover:text-secondary/70">&times;</button>
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
 
           {/* Instructors Grid */}
           {filteredAndSortedInstructors.length > 0 ? (
@@ -262,11 +275,11 @@ export default function InstructorsPage() {
             Join our community of expert instructors and help shape the future of online learning.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="secondary">
-              Apply to Teach
+            <Button size="lg" variant="secondary" asChild>
+              <Link href="/support?subject=instructor-application">Apply to Teach</Link>
             </Button>
-            <Button size="lg" variant="outline" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary">
-              Learn More
+            <Button size="lg" variant="outline" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary" asChild>
+              <Link href="/about">Learn More</Link>
             </Button>
           </div>
         </div>

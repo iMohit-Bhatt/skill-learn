@@ -1,14 +1,35 @@
 import Link from 'next/link'
-import { Search, Play, Star, Users, TrendingUp, Award } from 'lucide-react'
+import { Play, Star, Users, Award } from 'lucide-react'
 import Button from '@/components/ui/Button'
+import HeroSearch from '@/components/HeroSearch'
 import CourseCard from '@/components/CourseCard'
 import CategoryCard from '@/components/CategoryCard'
-import LiveClassCard from '@/components/LiveClassCard'
 import InstructorCard from '@/components/InstructorCard'
+import { Testimonial } from '@/types'
 import coursesData from '@/data/courses.json'
 import categoriesData from '@/data/categories.json'
 import liveClassesData from '@/data/liveClasses.json'
 import instructorsData from '@/data/instructors.json'
+import testimonialsData from '@/data/testimonials.json'
+
+const testimonials: Testimonial[] = testimonialsData
+
+const AVATAR_COLORS = [
+  'bg-primary',
+  'bg-secondary',
+  'bg-success',
+  'bg-purple-500',
+  'bg-pink-500',
+]
+
+function getInitials(name: string) {
+  return name
+    .split(' ')
+    .map(n => n[0])
+    .join('')
+    .toUpperCase()
+    .slice(0, 2)
+}
 
 export default function Home() {
   const featuredCourses = coursesData.filter(course => course.featured).slice(0, 3)
@@ -32,16 +53,7 @@ export default function Home() {
                 Master practical skills with hands-on projects and live classes.
               </p>
 
-              {/* Search Bar */}
-              <div className="relative mb-8">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
-                <input
-                  type="text"
-                  placeholder="What do you want to learn?"
-                  className="w-full pl-12 pr-4 py-4 text-lg border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm"
-                />
-                <Button className="absolute right-2 top-2">Search</Button>
-              </div>
+              <HeroSearch />
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" asChild>
@@ -191,8 +203,8 @@ export default function Home() {
                     View Live Classes
                   </Link>
                 </Button>
-                <Button variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary">
-                  Learn More
+                <Button variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary" asChild>
+                  <Link href="/about">Learn More</Link>
                 </Button>
               </div>
             </div>
@@ -256,46 +268,24 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Sarah Johnson",
-                role: "Frontend Developer",
-                company: "Tech Corp",
-                testimonial: "SkillLearn's web development course completely transformed my career. The hands-on projects and expert guidance helped me land my dream job!",
-                rating: 5,
-                avatar: "/images/testimonials/sarah.jpg"
-              },
-              {
-                name: "Michael Chen",
-                role: "Data Scientist",
-                company: "AI Startup",
-                testimonial: "The Python for Data Science course was incredibly comprehensive. The instructors made complex concepts easy to understand.",
-                rating: 5,
-                avatar: "/images/testimonials/michael.jpg"
-              },
-              {
-                name: "Priya Patel",
-                role: "Digital Marketer",
-                company: "Marketing Agency",
-                testimonial: "The digital marketing masterclass gave me practical skills I use every day. Highly recommend to anyone looking to grow their marketing skills.",
-                rating: 5,
-                avatar: "/images/testimonials/priya.jpg"
-              }
-            ].map((testimonial, index) => (
-              <div key={index} className="bg-white rounded-lg p-6 shadow-sm">
+            {testimonials.slice(0, 3).map((testimonial, index) => (
+              <div key={testimonial.id} className="bg-white rounded-lg p-6 shadow-sm">
                 <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center mr-4">
-                    <Users className="w-6 h-6 text-muted-foreground" />
+                  <div className={`w-12 h-12 ${AVATAR_COLORS[index % AVATAR_COLORS.length]} rounded-full flex items-center justify-center mr-4 text-white font-bold text-sm`}>
+                    {getInitials(testimonial.name)}
                   </div>
                   <div>
                     <div className="font-semibold">{testimonial.name}</div>
                     <div className="text-sm text-muted-foreground">{testimonial.role} at {testimonial.company}</div>
                   </div>
                 </div>
-                <p className="text-muted-foreground mb-4">"{testimonial.testimonial}"</p>
+                <p className="text-muted-foreground mb-4">&ldquo;{testimonial.comment}&rdquo;</p>
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                    <Star
+                      key={i}
+                      className={`w-4 h-4 ${i < testimonial.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
+                    />
                   ))}
                 </div>
               </div>

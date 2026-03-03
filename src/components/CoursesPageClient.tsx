@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect, Suspense } from 'react'
+import { useState, useMemo, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Search } from 'lucide-react'
 import CourseCard from '@/components/CourseCard'
@@ -11,12 +11,16 @@ import coursesData from '@/data/courses.json'
 import categoriesData from '@/data/categories.json'
 import instructorsData from '@/data/instructors.json'
 
+const COURSES_PER_PAGE = 6
+
 function CoursesContent() {
   const searchParams = useSearchParams()
   const categoryParam = searchParams.get('category')
   const sortParam = searchParams.get('sort')
+  const searchParam = searchParams.get('search')
 
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState(searchParam || '')
+  const [visibleCount, setVisibleCount] = useState(COURSES_PER_PAGE)
   const [filters, setFilters] = useState<Filter>({
     categories: categoryParam ? [categoryParam] : [],
     levels: [],
@@ -26,7 +30,6 @@ function CoursesContent() {
     sortBy: (sortParam as Filter['sortBy']) || 'popular'
   })
 
-  // Create enhanced courses data with instructor information
   const enhancedCourses = useMemo(() => {
     return coursesData.map(course => ({
       ...course,
@@ -34,10 +37,8 @@ function CoursesContent() {
     })) as Course[]
   }, [])
 
-  // Filter and sort courses
   const filteredAndSortedCourses = useMemo(() => {
-    let filtered = enhancedCourses.filter(course => {
-      // Search query filter
+    const filtered = enhancedCourses.filter(course => {
       if (searchQuery) {
         const query = searchQuery.toLowerCase()
         const matchesSearch =
@@ -45,27 +46,22 @@ function CoursesContent() {
           course.description.toLowerCase().includes(query) ||
           course.category.toLowerCase().includes(query) ||
           (course.instructor?.name.toLowerCase().includes(query))
-
         if (!matchesSearch) return false
       }
 
-      // Category filter
       if (filters.categories.length > 0) {
         const categorySlug = course.category.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
         if (!filters.categories.includes(categorySlug)) return false
       }
 
-      // Level filter
       if (filters.levels.length > 0) {
         if (!filters.levels.includes(course.level)) return false
       }
 
-      // Price range filter
       if (course.price < filters.priceRange[0] || course.price > filters.priceRange[1]) {
         return false
       }
 
-      // Rating filter
       if (filters.rating > 0 && course.rating < filters.rating) {
         return false
       }
@@ -73,7 +69,6 @@ function CoursesContent() {
       return true
     })
 
-    // Sort courses
     filtered.sort((a, b) => {
       switch (filters.sortBy) {
         case 'newest':
@@ -93,9 +88,12 @@ function CoursesContent() {
     return filtered
   }, [enhancedCourses, searchQuery, filters])
 
+  const visibleCourses = filteredAndSortedCourses.slice(0, visibleCount)
+  const hasMore = visibleCount < filteredAndSortedCourses.length
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Search is already reactive via searchQuery state
+    setVisibleCount(COURSES_PER_PAGE)
   }
 
   return (
@@ -111,7 +109,6 @@ function CoursesContent() {
               Discover the perfect course to advance your career and master new skills
             </p>
 
-            {/* Search Bar */}
             <form onSubmit={handleSearchSubmit} className="relative max-w-2xl mx-auto">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
               <input
@@ -130,7 +127,6 @@ function CoursesContent() {
       <section className="py-12">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-4 gap-8">
-            {/* Sidebar Filters */}
             <aside className="lg:col-span-1">
               <FilterPanel
                 filters={filters}
@@ -139,20 +135,17 @@ function CoursesContent() {
               />
             </aside>
 
-            {/* Courses Grid */}
             <main className="lg:col-span-3">
-              {/* Results Header */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
                 <div>
                   <h2 className="text-2xl font-bold text-foreground mb-2">
                     {searchQuery ? `Search Results for "${searchQuery}"` : 'All Courses'}
                   </h2>
                   <p className="text-muted-foreground">
-                    Showing {filteredAndSortedCourses.length} of {enhancedCourses.length} courses
+                    Showing {visibleCourses.length} of {filteredAndSortedCourses.length} courses
                   </p>
                 </div>
 
-                {/* Quick Sort on Mobile */}
                 <div className="mt-4 sm:mt-0 lg:hidden">
                   <select
                     value={filters.sortBy}
@@ -168,17 +161,16 @@ function CoursesContent() {
                 </div>
               </div>
 
-              {/* Active Filters Display */}
               {(filters.categories.length > 0 || filters.levels.length > 0 || searchQuery) && (
                 <div className="flex flex-wrap gap-2 mb-6">
                   {searchQuery && (
                     <div className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm flex items-center gap-2">
-                      Search: "{searchQuery}"
+                      Search: &ldquo;{searchQuery}&rdquo;
                       <button
                         onClick={() => setSearchQuery('')}
                         className="hover:bg-primary/20 rounded-full p-1"
                       >
-                        ×
+                        &times;
                       </button>
                     </div>
                   )}
@@ -194,7 +186,7 @@ function CoursesContent() {
                           }))}
                           className="hover:bg-secondary/20 rounded-full p-1"
                         >
-                          ×
+                          &times;
                         </button>
                       </div>
                     ) : null
@@ -209,17 +201,16 @@ function CoursesContent() {
                         }))}
                         className="hover:bg-border rounded-full p-1"
                       >
-                        ×
+                        &times;
                       </button>
                     </div>
                   ))}
                 </div>
               )}
 
-              {/* Courses Grid */}
-              {filteredAndSortedCourses.length > 0 ? (
+              {visibleCourses.length > 0 ? (
                 <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {filteredAndSortedCourses.map((course) => (
+                  {visibleCourses.map((course) => (
                     <CourseCard key={course.id} course={course} />
                   ))}
                 </div>
@@ -236,6 +227,7 @@ function CoursesContent() {
                     variant="outline"
                     onClick={() => {
                       setSearchQuery('')
+                      setVisibleCount(COURSES_PER_PAGE)
                       setFilters({
                         categories: [],
                         levels: [],
@@ -251,10 +243,9 @@ function CoursesContent() {
                 </div>
               )}
 
-              {/* Load More / Pagination Placeholder */}
-              {filteredAndSortedCourses.length > 12 && (
+              {hasMore && (
                 <div className="text-center mt-12">
-                  <Button variant="outline" size="lg">
+                  <Button variant="outline" size="lg" onClick={() => setVisibleCount(prev => prev + COURSES_PER_PAGE)}>
                     Load More Courses
                   </Button>
                 </div>

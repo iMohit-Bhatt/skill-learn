@@ -1,13 +1,15 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import Link from 'next/link'
 import { Search, Calendar, Clock, Users, Filter, Play } from 'lucide-react'
 import LiveClassCard from '@/components/LiveClassCard'
 import Button from '@/components/ui/Button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Card, CardContent } from '@/components/ui/Card'
 import { LiveClass } from '@/types'
 import liveClassesData from '@/data/liveClasses.json'
-import categoriesData from '@/data/categories.json'
+
+const typedLiveClasses = liveClassesData as LiveClass[]
 
 export default function LiveClassesPage() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -16,7 +18,7 @@ export default function LiveClassesPage() {
   const [isFiltersOpen, setIsFiltersOpen] = useState(false)
 
   const filteredClasses = useMemo(() => {
-    return liveClassesData.filter(liveClass => {
+    return typedLiveClasses.filter(liveClass => {
       // Search query filter
       if (searchQuery) {
         const query = searchQuery.toLowerCase()
@@ -57,7 +59,7 @@ export default function LiveClassesPage() {
     setSelectedStatus('')
   }
 
-  const uniqueCategories = [...new Set(liveClassesData.map(cls => cls.category))]
+  const uniqueCategories = [...new Set(typedLiveClasses.map(cls => cls.category))]
 
   return (
     <div className="min-h-screen bg-background">
@@ -90,71 +92,119 @@ export default function LiveClassesPage() {
       {/* Filters & Content */}
       <section className="py-12">
         <div className="container mx-auto px-4">
-          {/* Mobile Filter Toggle */}
-          <div className="md:hidden mb-6">
-            <Button
-              variant="outline"
-              onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-              className="w-full flex items-center justify-center gap-2"
-            >
-              <Filter className="w-4 h-4" />
-              Filters
-            </Button>
-          </div>
-
-          {/* Filters */}
-          <div className={`mb-8 ${isFiltersOpen ? 'block' : 'hidden md:block'}`}>
-            <Card>
-              <CardContent className="p-6">
-                <div className="grid md:grid-cols-4 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Category</label>
-                    <select
-                      value={selectedCategory}
-                      onChange={(e) => setSelectedCategory(e.target.value)}
-                      className="w-full p-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                    >
-                      <option value="">All Categories</option>
-                      {uniqueCategories.map((category) => (
-                        <option key={category} value={category}>
-                          {category}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Status</label>
-                    <select
-                      value={selectedStatus}
-                      onChange={(e) => setSelectedStatus(e.target.value)}
-                      className="w-full p-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                    >
-                      <option value="">All Sessions</option>
-                      <option value="Live">Live Now</option>
-                      <option value="Upcoming">Upcoming</option>
-                      <option value="Recorded">Recorded</option>
-                    </select>
-                  </div>
-
-                  <div className="md:col-span-2 flex items-end">
-                    <Button variant="outline" onClick={clearFilters} className="w-full md:w-auto">
-                      Clear Filters
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Results Summary */}
+          {/* Toolbar: Title + Filters */}
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-foreground mb-2">
-              {searchQuery ? `Search Results for "${searchQuery}"` : 'All Live Classes'}
-            </h2>
-            <p className="text-muted-foreground">
-              Showing {filteredClasses.length} of {liveClassesData.length} sessions
-            </p>
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+              <div>
+                <h2 className="text-2xl font-bold text-foreground">
+                  {searchQuery ? `Results for \u201c${searchQuery}\u201d` : 'All Live Classes'}
+                </h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {filteredClasses.length} of {typedLiveClasses.length} sessions
+                </p>
+              </div>
+
+              {/* Desktop Filters */}
+              <div className="hidden md:flex items-center gap-2">
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="h-9 px-3 text-sm border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="">All Categories</option>
+                  {uniqueCategories.map((category) => (
+                    <option key={category} value={category}>{category}</option>
+                  ))}
+                </select>
+
+                <select
+                  value={selectedStatus}
+                  onChange={(e) => setSelectedStatus(e.target.value)}
+                  className="h-9 px-3 text-sm border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="">All Status</option>
+                  <option value="Live">Live Now</option>
+                  <option value="Upcoming">Upcoming</option>
+                  <option value="Recorded">Recorded</option>
+                </select>
+
+                {(selectedCategory || selectedStatus) && (
+                  <button
+                    onClick={clearFilters}
+                    className="h-9 px-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+
+              {/* Mobile Filter Toggle */}
+              <div className="md:hidden">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsFiltersOpen(!isFiltersOpen)}
+                  className="flex items-center gap-2"
+                >
+                  <Filter className="w-4 h-4" />
+                  Filters
+                  {(selectedCategory || selectedStatus) && (
+                    <span className="w-2 h-2 rounded-full bg-primary" />
+                  )}
+                </Button>
+              </div>
+            </div>
+
+            {/* Mobile Filters Dropdown */}
+            {isFiltersOpen && (
+              <div className="md:hidden flex flex-col gap-3 p-4 border border-border rounded-lg bg-muted/50 mb-4">
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="h-10 px-3 text-sm border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="">All Categories</option>
+                  {uniqueCategories.map((category) => (
+                    <option key={category} value={category}>{category}</option>
+                  ))}
+                </select>
+
+                <select
+                  value={selectedStatus}
+                  onChange={(e) => setSelectedStatus(e.target.value)}
+                  className="h-10 px-3 text-sm border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="">All Status</option>
+                  <option value="Live">Live Now</option>
+                  <option value="Upcoming">Upcoming</option>
+                  <option value="Recorded">Recorded</option>
+                </select>
+
+                {(selectedCategory || selectedStatus) && (
+                  <Button variant="outline" size="sm" onClick={clearFilters}>
+                    Clear Filters
+                  </Button>
+                )}
+              </div>
+            )}
+
+            {/* Active Filter Pills */}
+            {(selectedCategory || selectedStatus) && (
+              <div className="flex flex-wrap gap-2">
+                {selectedCategory && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                    {selectedCategory}
+                    <button onClick={() => setSelectedCategory('')} className="hover:text-primary/70">&times;</button>
+                  </span>
+                )}
+                {selectedStatus && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-secondary/10 text-secondary">
+                    {selectedStatus}
+                    <button onClick={() => setSelectedStatus('')} className="hover:text-secondary/70">&times;</button>
+                  </span>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Live Classes Section */}
@@ -230,11 +280,11 @@ export default function LiveClassesPage() {
             Share your expertise with our global community. Become an instructor and create engaging live sessions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="secondary">
-              Become an Instructor
+            <Button size="lg" variant="secondary" asChild>
+              <Link href="/support?subject=instructor-application">Start Teaching</Link>
             </Button>
-            <Button size="lg" variant="outline" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary">
-              Learn More
+            <Button size="lg" variant="outline" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary" asChild>
+              <Link href="/about">Learn More</Link>
             </Button>
           </div>
         </div>
@@ -272,7 +322,7 @@ export default function LiveClassesPage() {
                 </div>
                 <h3 className="text-xl font-bold mb-3">Flexible Schedule</h3>
                 <p className="text-muted-foreground">
-                  Choose from sessions at different times to fit your schedule. Can't attend? Watch the recording later.
+                  Choose from sessions at different times to fit your schedule. Can&apos;t attend? Watch the recording later.
                 </p>
               </CardContent>
             </Card>

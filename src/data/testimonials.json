@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Sarah Johnson",
+    "role": "Frontend Developer",
+    "company": "Tech Corp",
+    "comment": "SkillLearn's web development course completely transformed my career. The hands-on projects and expert guidance helped me land my dream job!",
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "name": "Michael Chen",
+    "role": "Data Scientist",
+    "company": "AI Startup",
+    "comment": "The Python for Data Science course was incredibly comprehensive. The instructors made complex concepts easy to understand.",
+    "rating": 5
+  },
+  {
+    "id": 3,
+    "name": "Priya Patel",
+    "role": "Digital Marketer",
+    "company": "Marketing Agency",
+    "comment": "The digital marketing masterclass gave me practical skills I use every day. Highly recommend to anyone looking to grow their marketing skills.",
+    "rating": 5
+  },
+  {
+    "id": 4,
+    "name": "Rahul Sharma",
+    "role": "Mobile Developer",
+    "company": "AppWorks Inc",
+    "comment": "The React Native course was exactly what I needed. Within weeks, I was building production-ready apps. The live classes were a game-changer.",
+    "rating": 4
+  },
+  {
+    "id": 5,
+    "name": "Ananya Gupta",
+    "role": "Cloud Engineer",
+    "company": "CloudScale",
+    "comment": "The AWS and DevOps courses are top-notch. The curriculum is constantly updated with the latest industry practices. Worth every rupee.",
+    "rating": 5
+  }
+]

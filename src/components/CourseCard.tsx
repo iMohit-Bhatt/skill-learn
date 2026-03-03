@@ -13,7 +13,7 @@ interface CourseCardProps {
 
 export default function CourseCard({ course, className }: CourseCardProps) {
   return (
-    <Card className={`hover:shadow-lg transition-shadow duration-300 ${className}`}>
+    <Card className={`h-full flex flex-col hover:shadow-lg transition-shadow duration-300 ${className}`}>
       <div className="relative aspect-video overflow-hidden rounded-t-lg">
         <Image
           src={course.thumbnail}
@@ -29,26 +29,23 @@ export default function CourseCard({ course, className }: CourseCardProps) {
         <div className="absolute top-3 right-3 bg-black bg-opacity-50 text-white px-2 py-1 rounded-md text-xs">
           {course.level}
         </div>
+        <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-foreground px-2.5 py-1 rounded-full text-xs font-medium shadow-sm">
+          {course.category}
+        </div>
       </div>
 
-      <CardContent className="p-4">
-        <div className="mb-2">
-          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-            {course.category}
-          </span>
-        </div>
-
-        <h3 className="font-semibold text-lg mb-2 line-clamp-2 hover:text-primary transition-colors">
+      <CardContent className="p-4 pt-5 flex flex-col gap-3 flex-1">
+        <h3 className="font-semibold text-lg line-clamp-2 min-h-[3.5rem] hover:text-primary transition-colors">
           <Link href={`/courses/${course.slug}`}>
             {course.title}
           </Link>
         </h3>
 
-        <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+        <p className="text-sm text-muted-foreground line-clamp-2 min-h-[2.5rem]">
           {course.description}
         </p>
 
-        <div className="flex items-center gap-4 mb-3 text-sm text-muted-foreground">
+        <div className="flex items-center gap-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-1">
             <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
             <span>{course.rating}</span>
@@ -63,9 +60,9 @@ export default function CourseCard({ course, className }: CourseCardProps) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-primary">
+        <div className="border-t border-border pt-4 mt-auto space-y-3">
+          <div className="flex items-baseline gap-2">
+            <span className="text-2xl font-bold text-primary">
               {formatPrice(course.price)}
             </span>
             {course.originalPrice && (
@@ -74,7 +71,7 @@ export default function CourseCard({ course, className }: CourseCardProps) {
               </span>
             )}
           </div>
-          <Button size="sm" asChild>
+          <Button className="w-full" asChild>
             <Link href={`/courses/${course.slug}`}>
               View Details
             </Link>

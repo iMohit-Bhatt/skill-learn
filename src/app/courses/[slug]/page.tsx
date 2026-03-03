@@ -1,13 +1,14 @@
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Star, Clock, Users, BookOpen, Award, Play, Download, Globe, ChevronDown, ChevronRight } from 'lucide-react'
-import Button from '@/components/ui/Button'
+import { Star, Clock, Users, BookOpen, Award, Play, Download, Globe } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import CourseCard from '@/components/CourseCard'
 import CurriculumAccordion from '@/components/CurriculumAccordion'
-import { formatPrice, formatDate } from '@/lib/utils'
-import { Course } from '@/types'
+import CourseReviewSection from '@/components/CourseReviewSection'
+import { EnrollButton, WishlistButton } from '@/components/CourseActions'
+import { formatPrice } from '@/lib/utils'
+import { Course, CurriculumModule } from '@/types'
 import coursesData from '@/data/courses.json'
 import instructorsData from '@/data/instructors.json'
 
@@ -58,10 +59,8 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
     .filter(c => c.category === course.category && c.id !== course.id)
     .slice(0, 3)
 
-  const enhancedCourse = {
-    ...course,
-    instructor
-  } as Course
+  const totalLessons = course.curriculum.reduce((acc, module) => acc + module.lessons.length, 0)
+  const totalModules = course.curriculum.length
 
   return (
     <div className="min-h-screen bg-background">
@@ -71,15 +70,10 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Course Info */}
             <div className="lg:col-span-2">
-              {/* Breadcrumb */}
               <nav className="text-sm mb-6">
-                <Link href="/" className="text-muted-foreground hover:text-primary">
-                  Home
-                </Link>
+                <Link href="/" className="text-muted-foreground hover:text-primary">Home</Link>
                 <span className="mx-2 text-muted-foreground">/</span>
-                <Link href="/courses" className="text-muted-foreground hover:text-primary">
-                  Courses
-                </Link>
+                <Link href="/courses" className="text-muted-foreground hover:text-primary">Courses</Link>
                 <span className="mx-2 text-muted-foreground">/</span>
                 <Link href={`/courses?category=${course.category.toLowerCase().replace(/[^a-z0-9]/g, '-')}`} className="text-muted-foreground hover:text-primary">
                   {course.category}
@@ -88,7 +82,6 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
                 <span className="text-foreground">{course.title}</span>
               </nav>
 
-              {/* Course Title & Meta */}
               <div className="mb-6">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
@@ -107,7 +100,6 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
                   {course.description}
                 </p>
 
-                {/* Course Meta */}
                 <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
@@ -135,7 +127,6 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
                 </div>
               </div>
 
-              {/* Instructor Card */}
               {instructor && (
                 <Card className="mb-8">
                   <CardContent className="p-6">
@@ -183,30 +174,21 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
               <div className="sticky top-24">
                 <Card className="shadow-xl">
                   <div className="relative aspect-video overflow-hidden rounded-t-lg">
-                    <Image
-                      src={course.thumbnail}
-                      alt={course.title}
-                      fill
-                      className="object-cover"
-                    />
+                    <Image src={course.thumbnail} alt={course.title} fill className="object-cover" />
                     <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-                      <Button variant="secondary" size="lg" className="bg-white/20 backdrop-blur-sm">
-                        <Play className="w-6 h-6 mr-2" />
-                        Preview Course
-                      </Button>
+                      <div className="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2 text-white text-sm font-medium">
+                        <Play className="w-5 h-5 inline mr-2" />
+                        Preview Coming Soon
+                      </div>
                     </div>
                   </div>
 
                   <CardContent className="p-6">
                     <div className="mb-6">
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="text-3xl font-bold text-primary">
-                          {formatPrice(course.price)}
-                        </span>
+                        <span className="text-3xl font-bold text-primary">{formatPrice(course.price)}</span>
                         {course.originalPrice && (
-                          <span className="text-lg text-muted-foreground line-through">
-                            {formatPrice(course.originalPrice)}
-                          </span>
+                          <span className="text-lg text-muted-foreground line-through">{formatPrice(course.originalPrice)}</span>
                         )}
                       </div>
                       {course.originalPrice && (
@@ -217,25 +199,24 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
                     </div>
 
                     <div className="space-y-3 mb-6">
-                      <Button size="lg" className="w-full">
-                        Enroll Now
-                      </Button>
-                      <Button variant="outline" size="lg" className="w-full">
-                        Add to Wishlist
-                      </Button>
+                      <EnrollButton courseSlug={course.slug} />
+                      <WishlistButton courseSlug={course.slug} />
                     </div>
 
                     <div className="text-xs text-muted-foreground text-center mb-6">
                       30-day money-back guarantee
                     </div>
 
-                    {/* Course Includes */}
                     <div className="border-t border-border pt-6">
                       <h4 className="font-semibold mb-4">This course includes:</h4>
                       <ul className="space-y-3 text-sm">
                         <li className="flex items-center gap-3">
                           <Play className="w-4 h-4 text-primary" />
-                          <span>12+ hours on-demand video</span>
+                          <span>{course.duration} on-demand video</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <BookOpen className="w-4 h-4 text-primary" />
+                          <span>{totalModules} modules, {totalLessons} lessons</span>
                         </li>
                         <li className="flex items-center gap-3">
                           <Download className="w-4 h-4 text-primary" />
@@ -245,10 +226,12 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
                           <Globe className="w-4 h-4 text-primary" />
                           <span>Full lifetime access</span>
                         </li>
-                        <li className="flex items-center gap-3">
-                          <Award className="w-4 h-4 text-primary" />
-                          <span>Certificate of completion</span>
-                        </li>
+                        {course.certificate && (
+                          <li className="flex items-center gap-3">
+                            <Award className="w-4 h-4 text-primary" />
+                            <span>Certificate of completion</span>
+                          </li>
+                        )}
                       </ul>
                     </div>
                   </CardContent>
@@ -264,17 +247,16 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2 space-y-12">
-              {/* What You'll Learn */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-2xl">What you'll learn</CardTitle>
+                  <CardTitle className="text-2xl">What you&apos;ll learn</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid md:grid-cols-2 gap-4">
                     {course.whatYouLearn.map((item, index) => (
                       <div key={index} className="flex items-start gap-3">
                         <div className="w-6 h-6 bg-success/20 text-success rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                          ✓
+                          &#10003;
                         </div>
                         <span className="text-sm">{item}</span>
                       </div>
@@ -283,93 +265,29 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
                 </CardContent>
               </Card>
 
-              {/* Course Curriculum */}
               <Card>
                 <CardHeader>
                   <CardTitle className="text-2xl">Course content</CardTitle>
                   <p className="text-muted-foreground">
-                    {course.curriculum.length} sections • {course.curriculum.reduce((acc, module) => acc + module.lessons.length, 0)} lectures • {course.duration} total length
+                    {totalModules} sections &bull; {totalLessons} lectures &bull; {course.duration} total length
                   </p>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {course.curriculum.map((module, index) => (
-                      <CurriculumAccordion key={module.id} module={module as any} index={index} />
+                      <CurriculumAccordion key={module.id} module={module as CurriculumModule} index={index} />
                     ))}
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Reviews */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-2xl">Student feedback</CardTitle>
-                  <div className="flex items-center gap-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-4xl font-bold">{course.rating}</span>
-                      <div>
-                        <div className="flex items-center gap-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                          ))}
-                        </div>
-                        <div className="text-sm text-muted-foreground">Course rating</div>
-                      </div>
-                    </div>
-                    <div className="text-muted-foreground">
-                      {course.reviews?.length || 0} reviews
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  {course.reviews && course.reviews.length > 0 ? (
-                    <div className="space-y-6">
-                      {course.reviews.map((review) => (
-                        <div key={review.id} className="border-b border-border pb-6 last:border-b-0">
-                          <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
-                              <Users className="w-6 h-6 text-muted-foreground" />
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-2">
-                                <span className="font-semibold">{review.userName}</span>
-                                <div className="flex items-center">
-                                  {[...Array(5)].map((_, i) => (
-                                    <Star
-                                      key={i}
-                                      className={`w-4 h-4 ${
-                                        i < review.rating
-                                          ? 'fill-yellow-400 text-yellow-400'
-                                          : 'text-muted-foreground'
-                                      }`}
-                                    />
-                                  ))}
-                                </div>
-                                <span className="text-sm text-muted-foreground">
-                                  {formatDate(review.date)}
-                                </span>
-                              </div>
-                              <p className="text-muted-foreground">{review.comment}</p>
-                              <div className="mt-3">
-                                <button className="text-sm text-muted-foreground hover:text-primary">
-                                  Helpful ({review.helpful})
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8 text-muted-foreground">
-                      No reviews yet. Be the first to review this course!
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+              <CourseReviewSection
+                courseSlug={course.slug}
+                rating={course.rating}
+                reviews={course.reviews || []}
+              />
             </div>
 
-            {/* Sidebar - Related Courses */}
             <div className="lg:col-span-1">
               {relatedCourses.length > 0 && (
                 <Card>
@@ -379,11 +297,7 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
                   <CardContent>
                     <div className="space-y-6">
                       {relatedCourses.map((relatedCourse) => (
-                        <CourseCard
-                          key={relatedCourse.id}
-                          course={relatedCourse as any}
-                          className="shadow-sm"
-                        />
+                        <CourseCard key={relatedCourse.id} course={relatedCourse as Course} className="shadow-sm" />
                       ))}
                     </div>
                   </CardContent>
