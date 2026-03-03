@@ -1,50 +1,78 @@
 'use client'
 
 import { useState } from 'react'
-import { Play, ChevronDown, ChevronRight } from 'lucide-react'
+import { Play, ChevronDown, ChevronRight, FileText, HelpCircle, PenTool } from 'lucide-react'
 import { CurriculumModule } from '@/types'
 
 interface CurriculumAccordionProps {
   module: CurriculumModule
   index: number
+  isOpen?: boolean
+  onToggle?: () => void
 }
 
-export default function CurriculumAccordion({ module, index }: CurriculumAccordionProps) {
-  const [isOpen, setIsOpen] = useState(index === 0) // First module open by default
+const lessonTypeIcon: Record<string, typeof Play> = {
+  video: Play,
+  quiz: HelpCircle,
+  assignment: PenTool,
+  reading: FileText,
+}
+
+export default function CurriculumAccordion({ module, index, isOpen: controlledOpen, onToggle }: CurriculumAccordionProps) {
+  const [internalOpen, setInternalOpen] = useState(index === 0)
+  const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen
+
+  const handleToggle = () => {
+    if (onToggle) {
+      onToggle()
+    } else {
+      setInternalOpen(!internalOpen)
+    }
+  }
 
   return (
-    <div className="border border-border rounded-lg">
+    <div className="border border-border rounded-lg overflow-hidden">
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-4 text-left hover:bg-muted transition-colors"
+        onClick={handleToggle}
+        className="w-full flex items-center justify-between p-4 text-left bg-muted/30 hover:bg-muted/60 transition-colors"
       >
-        <div>
-          <h4 className="font-semibold">{module.title}</h4>
-          <p className="text-sm text-muted-foreground mt-1">
-            {module.lessons.length} lectures • {module.duration}
-          </p>
+        <div className="flex items-center gap-3">
+          {isOpen ? (
+            <ChevronDown className="w-4 h-4 text-primary flex-shrink-0" />
+          ) : (
+            <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+          )}
+          <div>
+            <h4 className="font-semibold text-sm">{module.title}</h4>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {module.lessons.length} lectures &bull; {module.duration}
+            </p>
+          </div>
         </div>
-        {isOpen ? (
-          <ChevronDown className="w-5 h-5 text-muted-foreground" />
-        ) : (
-          <ChevronRight className="w-5 h-5 text-muted-foreground" />
-        )}
       </button>
 
       {isOpen && (
-        <div className="border-t border-border">
-          {module.lessons.map((lesson) => (
-            <div
-              key={lesson.id}
-              className="flex items-center justify-between p-4 pl-8 hover:bg-muted transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <Play className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm">{lesson.title}</span>
+        <div className="border-t border-border divide-y divide-border/50">
+          {module.lessons.map((lesson) => {
+            const Icon = lessonTypeIcon[lesson.type] || Play
+            return (
+              <div
+                key={lesson.id}
+                className="flex items-center justify-between px-4 py-3 pl-12 hover:bg-muted/30 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <Icon className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                  <span className="text-sm">{lesson.title}</span>
+                  {lesson.type !== 'video' && (
+                    <span className="text-[10px] uppercase tracking-wider font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
+                      {lesson.type}
+                    </span>
+                  )}
+                </div>
+                <span className="text-xs text-muted-foreground flex-shrink-0 ml-4">{lesson.duration}</span>
               </div>
-              <span className="text-xs text-muted-foreground">{lesson.duration}</span>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
     </div>

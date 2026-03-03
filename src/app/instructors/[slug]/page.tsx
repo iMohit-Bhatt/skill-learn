@@ -14,7 +14,7 @@ import coursesData from '@/data/courses.json'
 import liveClassesData from '@/data/liveClasses.json'
 
 interface InstructorProfilePageProps {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
@@ -22,7 +22,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: InstructorProfilePageProps) {
-  const instructor = instructorsData.find(i => i.slug === params.slug)
+  const { slug } = await params
+  const instructor = instructorsData.find(i => i.slug === slug)
   if (!instructor) return { title: 'Instructor Not Found' }
 
   return {
@@ -37,8 +38,9 @@ export async function generateMetadata({ params }: InstructorProfilePageProps) {
   }
 }
 
-export default function InstructorProfilePage({ params }: InstructorProfilePageProps) {
-  const instructor = instructorsData.find(i => i.slug === params.slug)
+export default async function InstructorProfilePage({ params }: InstructorProfilePageProps) {
+  const { slug } = await params
+  const instructor = instructorsData.find(i => i.slug === slug)
   if (!instructor) notFound()
 
   const instructorCourses = coursesData.filter(course => course.instructorId === instructor.id)

@@ -11,7 +11,7 @@ import liveClassesData from '@/data/liveClasses.json'
 import instructorsData from '@/data/instructors.json'
 
 interface LiveClassDetailPageProps {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
@@ -19,7 +19,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: LiveClassDetailPageProps) {
-  const liveClass = liveClassesData.find(lc => lc.slug === params.slug)
+  const { slug } = await params
+  const liveClass = liveClassesData.find(lc => lc.slug === slug)
   if (!liveClass) return { title: 'Live Class Not Found' }
 
   return {
@@ -34,8 +35,9 @@ export async function generateMetadata({ params }: LiveClassDetailPageProps) {
   }
 }
 
-export default function LiveClassDetailPage({ params }: LiveClassDetailPageProps) {
-  const liveClass = liveClassesData.find(lc => lc.slug === params.slug)
+export default async function LiveClassDetailPage({ params }: LiveClassDetailPageProps) {
+  const { slug } = await params
+  const liveClass = liveClassesData.find(lc => lc.slug === slug)
   if (!liveClass) notFound()
 
   const instructor = instructorsData.find(i => i.id === liveClass.instructorId)

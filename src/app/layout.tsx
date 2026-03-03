@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from '@/contexts/AuthContext'
 import { ToastProvider } from '@/contexts/ToastContext'
-import Header from '@/components/layout/Header'
-import Footer from '@/components/layout/Footer'
+import LayoutShell from '@/components/layout/LayoutShell'
 
 export const metadata: Metadata = {
   title: "SkillLearn - Online Training Platform",
@@ -33,13 +32,9 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground">
         <AuthProvider>
           <ToastProvider>
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-1">
-                {children}
-              </main>
-              <Footer />
-            </div>
+            <LayoutShell>
+              {children}
+            </LayoutShell>
           </ToastProvider>
         </AuthProvider>
       </body>

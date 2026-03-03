@@ -25,9 +25,12 @@ export function EnrollButton({ courseSlug }: CourseActionsProps) {
   }
 
   return (
-    <Button size="lg" className="w-full" onClick={handleEnroll}>
+    <button
+      onClick={handleEnroll}
+      className="w-full py-3 text-sm font-semibold text-white rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all flex items-center justify-center gap-2"
+    >
       Enroll Now
-    </Button>
+    </button>
   )
 }
 
@@ -50,10 +53,13 @@ export function WishlistButton({ courseSlug }: CourseActionsProps) {
   }
 
   return (
-    <Button variant="outline" size="lg" className="w-full" onClick={handleWishlist}>
-      <Heart className={`w-4 h-4 mr-2 ${isWishlisted ? 'fill-red-500 text-red-500' : ''}`} />
+    <button
+      onClick={handleWishlist}
+      className="w-full py-3 text-sm font-medium rounded-lg border border-border hover:bg-muted/50 transition-all flex items-center justify-center gap-2"
+    >
+      <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-red-500 text-red-500' : ''}`} />
       {isWishlisted ? 'Wishlisted' : 'Add to Wishlist'}
-    </Button>
+    </button>
   )
 }
 
