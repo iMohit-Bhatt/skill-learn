@@ -1,21 +1,23 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-import { Menu, X, Search, User, BookOpen, LogIn, LogOut } from 'lucide-react'
+import { Menu, X, BookOpen, LogIn, LogOut } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import Button from '@/components/ui/Button'
-import { cn } from '@/lib/utils'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isProfileOpen, setIsProfileOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
-  const [mobileSearchQuery, setMobileSearchQuery] = useState('')
+  const [scrolled, setScrolled] = useState(false)
   const { user, logout } = useAuth()
-  const router = useRouter()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const navigation = [
     { name: 'Home', href: '/' },
@@ -30,70 +32,44 @@ export default function Header() {
     setIsProfileOpen(false)
   }
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (searchQuery.trim()) {
-      router.push(`/courses?search=${encodeURIComponent(searchQuery.trim())}`)
-      setSearchQuery('')
-    }
-  }
-
-  const handleMobileSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (mobileSearchQuery.trim()) {
-      router.push(`/courses?search=${encodeURIComponent(mobileSearchQuery.trim())}`)
-      setMobileSearchQuery('')
-      setIsMenuOpen(false)
-    }
-  }
-
   return (
-    <header className="bg-white shadow-sm border-b sticky top-0 z-50">
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-white/80 backdrop-blur-xl shadow-sm border-b border-border/50'
+          : 'bg-white/60 backdrop-blur-md'
+      }`}
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
-              <BookOpen className="h-8 w-8 text-primary" />
-              <span className="text-xl font-bold text-foreground">SkillLearn</span>
-            </Link>
-          </div>
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-2 group">
+            <BookOpen className="h-7 w-7 text-primary transition-transform group-hover:scale-110" />
+            <span className="text-xl font-bold text-foreground">SkillLearn</span>
+          </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-1">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-foreground hover:text-primary transition-colors font-medium"
+                className="nav-link px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.name}
               </Link>
             ))}
           </nav>
 
-          {/* Search Bar */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <form onSubmit={handleSearch} className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-              <input
-                type="text"
-                placeholder="Search courses..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-80 pl-10 pr-4 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-              />
-            </form>
-          </div>
-
           {/* User Actions */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-3">
             {user ? (
               <div className="relative">
                 <button
                   onClick={() => setIsProfileOpen(!isProfileOpen)}
-                  className="flex items-center space-x-2 focus:outline-none"
+                  className="flex items-center space-x-2 focus:outline-none rounded-full p-1 hover:bg-muted transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full overflow-hidden">
+                  <div className="w-8 h-8 rounded-full overflow-hidden ring-2 ring-primary/20">
                     <Image
                       src={user.avatar}
                       alt={user.name}
@@ -107,33 +83,33 @@ export default function Header() {
 
                 {/* Profile Dropdown */}
                 {isProfileOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-border z-50">
+                  <div className="absolute right-0 mt-2 w-48 bg-background rounded-xl shadow-lg border border-border/50 z-50 overflow-hidden">
                     <div className="py-1">
                       <Link
                         href="/dashboard"
-                        className="block px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                        className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted transition-colors"
                         onClick={() => setIsProfileOpen(false)}
                       >
                         Dashboard
                       </Link>
                       <Link
                         href="/dashboard/my-courses"
-                        className="block px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                        className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted transition-colors"
                         onClick={() => setIsProfileOpen(false)}
                       >
                         My Courses
                       </Link>
                       <Link
                         href="/dashboard/profile"
-                        className="block px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                        className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted transition-colors"
                         onClick={() => setIsProfileOpen(false)}
                       >
                         Profile Settings
                       </Link>
-                      <hr className="my-1" />
+                      <hr className="my-1 border-border/50" />
                       <button
                         onClick={handleLogout}
-                        className="w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors flex items-center"
+                        className="w-full text-left px-4 py-2.5 text-sm text-foreground hover:bg-muted transition-colors flex items-center"
                       >
                         <LogOut className="w-4 h-4 mr-2" />
                         Logout
@@ -145,12 +121,9 @@ export default function Header() {
             ) : (
               <div className="hidden md:flex items-center space-x-2">
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/login">
-                    <LogIn className="w-4 h-4 mr-2" />
-                    Login
-                  </Link>
+                  <Link href="/login">Login</Link>
                 </Button>
-                <Button size="sm" asChild>
+                <Button size="sm" className="rounded-full px-5 shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/30 transition-all" asChild>
                   <Link href="/register">Sign Up</Link>
                 </Button>
               </div>
@@ -159,12 +132,12 @@ export default function Header() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden focus:outline-none"
+              className="md:hidden focus:outline-none p-1.5 rounded-lg hover:bg-muted transition-colors"
             >
               {isMenuOpen ? (
-                <X className="h-6 w-6" />
+                <X className="h-5 w-5" />
               ) : (
-                <Menu className="h-6 w-6" />
+                <Menu className="h-5 w-5" />
               )}
             </button>
           </div>
@@ -172,25 +145,13 @@ export default function Header() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              {/* Search on Mobile */}
-              <form onSubmit={handleMobileSearch} className="relative mb-4">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="Search courses..."
-                  value={mobileSearchQuery}
-                  onChange={(e) => setMobileSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                />
-              </form>
-
+          <div className="md:hidden border-t border-border/50">
+            <div className="py-3 space-y-1">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary transition-colors"
+                  className="block px-3 py-2.5 text-sm font-medium text-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
@@ -198,24 +159,22 @@ export default function Header() {
               ))}
 
               {!user && (
-                <div className="pt-4 pb-2 border-t border-border">
-                  <div className="flex flex-col space-y-2">
-                    <Link
-                      href="/login"
-                      className="flex items-center px-3 py-2 text-base font-medium text-foreground hover:text-primary transition-colors"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      <LogIn className="w-4 h-4 mr-2" />
-                      Login
-                    </Link>
-                    <Link
-                      href="/register"
-                      className="flex items-center px-3 py-2 text-base font-medium bg-primary text-white rounded-md hover:bg-primary-dark transition-colors"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      Sign Up
-                    </Link>
-                  </div>
+                <div className="pt-3 mt-2 border-t border-border/50 flex flex-col gap-2">
+                  <Link
+                    href="/login"
+                    className="flex items-center px-3 py-2.5 text-sm font-medium text-foreground hover:text-primary rounded-lg transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <LogIn className="w-4 h-4 mr-2" />
+                    Login
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="flex items-center justify-center px-3 py-2.5 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Sign Up
+                  </Link>
                 </div>
               )}
             </div>
@@ -226,7 +185,7 @@ export default function Header() {
       {/* Backdrop */}
       {(isMenuOpen || isProfileOpen) && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-40"
+          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-[-1]"
           onClick={() => {
             setIsMenuOpen(false)
             setIsProfileOpen(false)
